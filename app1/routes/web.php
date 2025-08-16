@@ -7,6 +7,7 @@ use Illuminate\Http\Request; // need for getting input throw url (html forms)
 // controllers
 use App\Http\Controllers\MyController;
 use App\Http\Controllers\FormController;
+use App\Http\Controllers\SessionController;
 
 
 /*
@@ -78,3 +79,11 @@ Route::post('processlogin', function (Request $request) {
 */
 
 Route::post('processlogin',[FormController::class , 'saveData']);
+
+//--------------------- Session form -----------------------
+Route::get('/userlogin',function(){
+    return view('sessionform');
+});
+
+Route::post('processession',[SessionController::class, 'login']);
+Route::post('logout',[SessionController::class, 'logout']);
