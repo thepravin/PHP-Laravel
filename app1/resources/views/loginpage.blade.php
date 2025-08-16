@@ -7,12 +7,17 @@
 </head>
 <body>
     <center>
+        <h1>Login Form</h1>
         <form action="processlogin" method="post">
             @csrf
-            <input type="text" name="email" id="" placeholder="Enter emil"><br>
-            <input type="text" name="password" id="" placeholder="Enter password"><br>
+            <input type="text" name="name" id="" placeholder="Enter Name"><br>
+            <input type="text" name="email" id="" placeholder="Enter Email"><br>
             <input type="submit" value="Click me">
         </form>
+        <br>
+        @if (Session('msg'))
+            {{Session('msg')}}
+        @endif
     </center>
 </body>
 </html>
