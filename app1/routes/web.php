@@ -2,8 +2,12 @@
 
 use Illuminate\Support\Facades\Route;
 
+use Illuminate\Http\Request; // need for getting input throw url (html forms)
+
 // controllers
 use App\Http\Controllers\MyController;
+use App\Http\Controllers\FormController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -54,3 +58,23 @@ Route::get('/usernameonlyletters/{name}', function($name){
 Route::get('/validation/name/{name}/age/{age}', function($name,$age){
     echo "Your name is <b>$name</b> and age is <b>$age</b>";
 })->where(['name'=>'[A-Za-z]+', 'age'=>'[0-9]+'] ); 
+
+
+
+// Route::view('/login','loginpage');
+// Route::post('processform',function(Request $req){
+//     echo $req;
+// });
+
+//-------------------- HTML FORM -----------------------------
+Route::get('/login', function () {
+    return view('loginpage'); 
+});
+
+/* 
+Route::post('processlogin', function (Request $request) {
+    echo '<b>Email :</b> '.$request->email;  // email => name given to input box in html form
+}); 
+*/
+
+Route::post('processlogin',[FormController::class , 'processData']);
