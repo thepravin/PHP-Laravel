@@ -8,7 +8,7 @@ use App\Models\UserProcessModel;
 
 class FormController extends Controller
 {
-    function processData(Request $req)
+    function saveData(Request $req)
     {
         $email =  $req->email;
         $name  =  $req->name;
@@ -18,6 +18,17 @@ class FormController extends Controller
         $tbl->email = $email;
         $tbl->save();
 
-        return redirect('/login')->with('msg','Data Successfully Inserted....');
+        //return redirect('/login')->with('msg','Data Successfully Inserted....');
+
+        return $this->fetchdata();
     }
+
+
+    function fetchdata()
+    {
+        $data = UserProcessModel::all();
+
+        return view('loginpage', ['records'=>$data]);
+    }
+
 }

@@ -14,10 +14,30 @@
             <input type="text" name="email" id="" placeholder="Enter Email"><br>
             <input type="submit" value="Click me">
         </form>
+
         <br>
+
         @if (Session('msg'))
             {{Session('msg')}}
         @endif
+
+
+        @if(isset($records))
+            <table border="1">
+                <tr style="background-color: antiquewhite; color:blue; ">
+                    <td>Name</td>
+                    <td>Email</td>
+                </tr>
+            @foreach($records as $item)
+                    <tr>
+                        <td>{{$item->name}}</td>
+                        <td>{{$item->email}}</td>
+                    </tr>
+            @endforeach
+            </table>
+        @endif
+
+
     </center>
 </body>
 </html>

@@ -77,4 +77,4 @@ Route::post('processlogin', function (Request $request) {
 }); 
 */
 
-Route::post('processlogin',[FormController::class , 'processData']);
+Route::post('processlogin',[FormController::class , 'saveData']);
