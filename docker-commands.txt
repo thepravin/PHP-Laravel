@@ -1,0 +1,28 @@
+
+//  go into container
+docker exec -it laravel_docker(container_name) bash
+
+// create project
+composer create-project laravel/laravel project_name
+
+// give storage access throw container Linux cmd
+chmod -R 777 storage
+chmod -R 777 storage/logs
+chmod -R 777 bootstrap/cache
+
+
+// create controller
+php artisan make:controller MyController(controller_name)
+
+// create model
+php artisan make:model UserProcessModel (model name)
+
+
+build:
+	docker-compose build --no-cache --force-rm
+stop:
+	docker-compose stop
+up:
+	docker-compose up -d
+
+
