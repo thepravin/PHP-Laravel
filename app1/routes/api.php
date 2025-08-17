@@ -22,3 +22,5 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 
 
 Route::get('getdatafromapi',[ApiController::class, 'getData']);
+
+Route::post('postdatafromapi',[ApiController::class, 'setData']);
